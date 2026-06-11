@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joshua Spafford - Web Page Design</title>
+  <meta name="description" content="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f4efe7;
+      --paper:#f9f5ef;
+      --ink:#181614;
+      --muted:#6f655c;
+      --line:rgba(24,22,20,.12);
+      --accent:#9a5a33;
+      --accent-2:#c8925f;
+      --accent-soft:rgba(154,90,51,.10);
+      --shadow:0 20px 60px rgba(40,26,12,.10);
+      --radius:24px;
+      --max:1280px;
+      --nav-h:80px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(200,146,95,.10), transparent 28%),
+        radial-gradient(circle at 80% 20%, rgba(154,90,51,.07), transparent 24%),
+        linear-gradient(180deg, #f6f1ea 0%, #f4efe7 100%);
+      color:var(--ink);
+      font-family:"Manrope", sans-serif;
+      line-height:1.5;
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.25;
+      background-image:
+        linear-gradient(rgba(24,22,20,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(24,22,20,.025) 1px, transparent 1px);
+      background-size:32px 32px;
+      mask-image:radial-gradient(circle at center, black 45%, transparent 100%);
+    }
+
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%}
+    button,input,textarea{font:inherit}
+
+    .container{
+      width:min(calc(100% - 2rem), var(--max));
+      margin-inline:auto;
+    }
+
+    .site-header{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      backdrop-filter:blur(14px);
+      background:rgba(249,245,239,.72);
+      border-bottom:1px solid rgba(24,22,20,.08);
+    }
+
+    .nav{
+      min-height:var(--nav-h);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:1rem;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:.9rem;
+      font-weight:800;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      font-size:.86rem;
+    }
+
+    .brand-mark{
+      width:42px;
+      height:42px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      background:
+        radial-gradient(circle at 35% 35%, #e6c8ab, #c8925f 50%, #8d4e28 100%);
+      color:#fff;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 8px 24px rgba(154,90,51,.22);
+      font-family:"Cormorant Garamond", serif;
+      font-size:1.4rem;
+      font-weight:700;
+    }
+
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:.35rem;
+      flex-wrap:wrap;
+    }
+
+    .nav-links a{
+      position:relative;
+      padding:.8rem 1rem;
+      border-radius:999px;
+      color:var(--muted);
+      font-weight:600;
+      transition:.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active{
+      color:var(--ink);
+      background:rgba(255,255,255,.55);
+      box-shadow:inset 0 0 0 1px rgba(24,22,20,.06);
+    }
+
+    .nav-toggle{
+      display:none;
+      width:48px;
+      height:48px;
+      border:none;
+      border-radius:14px;
+      background:rgba(255,255,255,.65);
+      box-shadow:inset 0 0 0 1px rgba(24,22,20,.08);
+      cursor:pointer;
+    }
+
+    .nav-toggle span{
+      display:block;
+      width:20px;
+      height:2px;
+      margin:4px auto;
+      background:var(--ink);
+      transition:.25s ease;
+    }
+
+    main{
+      position:relative;
+    }
+
+    .page{
+      display:none;
+      min-height:100vh;
+      padding:clamp(2rem, 3vw, 3rem) 0 5rem;
+      animation:pageFade .45s ease;
+    }
+
+    .page.active{display:block}
+
+    @keyframes pageFade{
+      from{opacity:0; transform:translateY(12px)}
+      to{opacity:1; transform:translateY(0)}
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:.7rem;
+      font-size:.78rem;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      color:var(--accent);
+      font-weight:800;
+    }
+
+    .eyebrow::before{
+      content:"";
+      width:44px;
+      height:1px;
+      background:currentColor;
+      opacity:.6;
+    }
+
+    h1,h2,h3,h4{
+      margin:0;
+      font-family:"Cormorant Garamond", serif;
+      line-height:.96;
+      font-weight:700;
+      letter-spacing:-.03em;
+    }
+
+    h1{
+      font-size:clamp(3.6rem, 9vw, 7.6rem);
+      max-width:10ch;
+    }
+
+    h2{
+      font-size:clamp(2.4rem, 5vw, 4.5rem);
+      max-width:12ch;
+    }
+
+    h3{
+      font-size:clamp(1.5rem, 2vw, 2rem);
+    }
+
+    p{
+      margin:0;
+      color:var(--muted);
+      font-size:clamp(1rem, 1.2vw, 1.08rem);
+    }
+
+    .lead{
+      font-size:clamp(1.08rem, 1.45vw, 1.28rem);
+      max-width:58ch;
+    }
+
+    .section{
+      padding:clamp(2.8rem, 6vw, 6rem) 0;
+    }
+
+    .reveal{
+      opacity:0;
+      transform:translateY(28px);
+      transition:opacity .8s ease, transform .8s ease;
+    }
+
+    .reveal.visible{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    .stagger > *{
+      opacity:0;
+      transform:translateY(24px);
+      animation:rise .8s ease forwards;
+    }
+
+    .stagger > *:nth-child(1){animation-delay:.05s}
+    .stagger > *:nth-child(2){animation-delay:.15s}
+    .stagger > *:nth-child(3){animation-delay:.25s}
+    .stagger > *:nth-child(4){animation-delay:.35s}
+    .stagger > *:nth-child(5){animation-delay:.45s}
+    .stagger > *:nth-child(6){animation-delay:.55s}
+
+    @keyframes rise{
+      to{opacity:1; transform:translateY(0)}
+    }
+
+    .button-row{
+      display:flex;
+      gap:1rem;
+      flex-wrap:wrap;
+      margin-top:2rem;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:.7rem;
+      min-height:54px;
+      padding:0 1.2rem;
+      border-radius:999px;
+      border:1px solid transparent;
+      font-weight:700;
+      transition:.28s ease;
+      cursor:pointer;
+    }
+
+    .btn-primary{
+      color:#fff;
+      background:linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow:0 14px 30px rgba(154,90,51,.24);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-2px) scale(1.01);
+      box-shadow:0 18px 38px rgba(154,90,51,.28);
+    }
+
+    .btn-secondary{
+      background:rgba(255,255,255,.58);
+      color:var(--ink);
+      border-color:rgba(24,22,20,.08);
+      backdrop-filter:blur(10px);
+    }
+
+    .btn-secondary:hover{
+      transform:translateY(-2px);
+      background:#fff;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:clamp(1.5rem, 4vw, 4rem);
+      align-items:end;
+      min-height:calc(100vh - var(--nav-h) - 2rem);
+    }
+
+    .hero-copy{
+      display:flex;
+      flex-direction:column;
+      gap:1.2rem;
+      padding-block:2rem;
+    }
+
+    .hero-aside{
+      position:relative;
+      min-height:580px;
+      border-radius:32px;
+      overflow:hidden;
+      background:
+        linear-gradient(160deg, rgba(255,255,255,.72), rgba(255,255,255,.18)),
+        radial-gradient(circle at 25% 25%, rgba(200,146,95,.45), transparent 28%),
+        radial-gradient(circle at 70% 35%, rgba(154,90,51,.22), transparent 32%),
+        linear-gradient(180deg, #efe5d7 0%, #e8dccb 100%);
+      border:1px solid rgba(24,22,20,.08);
+      box-shadow:var(--shadow);
+      isolation:isolate;
+    }
+
+    .hero-aside::before,
+    .hero-aside::after{
+      content:"";
+      position:absolute;
+      border-radius:50%;
+      filter:blur(0.3px);
+    }
+
+    .hero-aside::before{
+      width:320px;
+      height:320px;
+      right:-80px;
+      top:40px;
+      background:
+        radial-gradient(circle at 35% 35%, rgba(255,255,255,.85), rgba(255,255,255,.04) 60%),
+        linear-gradient(135deg, rgba(154,90,51,.65), rgba(200,146,95,.3));
+      opacity:.65;
+    }
+
+    .hero-aside::after{
+      width:220px;
+      height:220px;
+      left:-40px;
+      bottom:50px;
+      background:
+        linear-gradient(135deg, rgba(24,22,20,.9), rgba(24,22,20,.1));
+      opacity:.12;
+    }
+
+    .composition{
+      position:absolute;
+      inset:0;
+      padding:1.2rem;
+      display:grid;
+      grid-template-columns:1fr .8fr;
+      grid-template-rows:1.25fr .75fr;
+      gap:1rem;
+    }
+
+    .panel{
+      position:relative;
+      overflow:hidden;
+      border-radius:24px;
+      background:rgba(255,255,255,.4);
+      border:1px solid rgba(255,255,255,.45);
+      backdrop-filter:blur(8px);
+    }
+
+    .panel.large{
+      grid-row:1 / span 2;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.1), rgba(255,255,255,.2)),
+        radial-gradient(circle at 50% 20%, rgba(255,255,255,.75), transparent 18%),
+        linear-gradient(135deg, #6a3f25 0%, #b87d4f 38%, #eed8bc 100%);
+    }
+
+    .panel.large svg{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      opacity:.85;
+    }
+
+    .panel.note{
+      padding:1.2rem;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      background:rgba(249,245,239,.72);
+    }
+
+    .mini-label{
+      font-size:.74rem;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      color:var(--accent);
+      font-weight:800;
+    }
+
+    .stat-line{
+      display:grid;
+      gap:.2rem;
+    }
+
+    .stat-line strong{
+      font-size:2.1rem;
+      font-family:"Cormorant Garamond", serif;
+      line-height:1;
+    }
+
+    .panel.quote{
+      padding:1.2rem;
+      display:flex;
+      align-items:end;
+      background:
+        linear-gradient(160deg, rgba(255,255,255,.55), rgba(255,255,255,.2)),
+        repeating-linear-gradient(135deg, rgba(24,22,20,.03) 0 12px, transparent 12px 24px);
+    }
+
+    .metrics{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:1rem;
+      margin-top:2.5rem;
+    }
+
+    .metric{
+      padding:1.2rem 0;
+      border-top:1px solid var(--line);
+      display:grid;
+      gap:.35rem;
+    }
+
+    .metric strong{
+      font-size:clamp(2rem, 3vw, 3rem);
+      line-height:1;
+      font-family:"Cormorant Garamond", serif;
+      color:var(--ink);
+    }
+
+    .split-head{
+      display:grid;
+      grid-template-columns:.95fr 1.05fr;
+      gap:2rem;
+      align-items:end;
+      margin-bottom:2rem;
+    }
+
+    .feature-layout{
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:1rem;
+      align-items:stretch;
+    }
+
+    .feature-main{
+      padding:clamp(1.5rem, 3vw, 2.4rem);
+      border-radius:32px;
+      background:linear-gradient(180deg, rgba(255,255,255,.6), rgba(255,255,255,.38));
+      border:1px solid rgba(24,22,20,.08);
+      box-shadow:var(--shadow);
+      min-height:400px;
+      display:grid;
+      align-content:space-between;
+    }
+
+    .feature-main .outline{
+      display:grid;
+      grid-template-columns:repeat(2, 1fr);
+      gap:1rem;
+      margin-top:2rem;
+    }
+
+    .feature-main .outline div{
+      padding-top:1rem;
+      border-top:1px solid var(--line);
+    }
+
+    .feature-stack{
+      display:grid;
+      gap:1rem;
+    }
+
+    .slab{
+      padding:1.4rem;
+      border-radius:28px;
+      min-height:190px;
+      border:1px solid rgba(24,22,20,.08);
+      background:
+        linear-gradient(160deg, rgba(255,255,255,.62), rgba(255,255,255,.28));
+      box-shadow:var(--shadow);
+      display:grid;
+      align-content:end;
+    }
+
+    .slab.dark{
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,.08), transparent 30%),
+        linear-gradient(135deg, #241912, #4a2d1d 55%, #8c5734 100%);
+      color:#f7efe6;
+    }
+
+    .slab.dark p{color:rgba(247,239,230,.76)}
+
+    .about-layout{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:1rem;
+    }
+
+    .bio-block,
+    .values-block{
+      padding:clamp(1.5rem, 3vw, 2.4rem);
+      border-radius:32px;
+      background:rgba(255,255,255,.58);
+      border:1px solid rgba(24,22,20,.08);
+      box-shadow:var(--shadow);
+    }
+
+    .timeline{
+      display:grid;
+      gap:1.2rem;
+      margin-top:2rem;
+    }
+
+    .timeline-item{
+      display:grid;
+      grid-template-columns:120px 1fr;
+      gap:1rem;
+      align-items:start;
+      padding-top:1rem;
+      border-top:1px solid var(--line);
+    }
+
+    .timeline-item span{
+      color:var(--accent);
+      font-weight:800;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      font-size:.78rem;
+    }
+
+    .values-list{
+      display:grid;
+      gap:1rem;
+      margin-top:1.8rem;
+    }
+
+    .value-row{
+      display:grid;
+      grid-template-columns:auto 1fr;
+      gap:1rem;
+      align-items:start;
+      padding-bottom:1rem;
+      border-bottom:1px solid var(--line);
+    }
+
+    .value-badge{
+      width:44px;
+      height:44px;
+      border-radius:14px;
+      display:grid;
+      place-items:center;
+      background:var(--accent-soft);
+      color:var(--accent);
+      font-weight:800;
+    }
+
+    .portfolio-grid{
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:1rem;
+    }
+
+    .portfolio-feature{
+      min-height:520px;
+      border-radius:34px;
+      padding:1.4rem;
+      position:relative;
+      overflow:hidden;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.15), rgba(255,255,255,.05)),
+        linear-gradient(145deg, #201713 0%, #5b3824 40%, #c18a59 100%);
+      color:#fff;
+      box-shadow:var(--shadow);
+    }
+
+    .portfolio-feature::before{
+      content:"";
+      position:absolute;
+      inset:18px;
+      border-radius:24px;
+      border:1px solid rgba(255,255,255,.22);
+      pointer-events:none;
+    }
+
+    .portfolio-art{
+      position:absolute;
+      inset:0;
+      opacity:.9;
+    }
+
+    .portfolio-art svg{
+      width:100%;
+      height:100%;
+    }
+
+    .portfolio-copy{
+      position:relative;
+      z-index:2;
+      height:100%;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+
+    .portfolio-copy p{color:rgba(255,255,255,.78)}
+
+    .project-list{
+      display:grid;
+      gap:1rem;
+    }
+
+    .project-item{
+      padding:1.4rem;
+      border-radius:28px;
+      background:rgba(255,255,255,.58);
+      border:1px solid rgba(24,22,20,.08);
+      box-shadow:var(--shadow);
+      transition:.3s ease;
+    }
+
+    .project-item:hover{
+      transform:translateY(-4px);
+      background:#fff;
+    }
+
+    .project-item .topline{
+      display:flex;
+      justify-content:space-between;
+      gap:1rem;
+      margin-bottom:1rem;
+      align-items:center;
+    }
+
+    .tag{
+      display:inline-flex;
+      padding:.45rem .8rem;
+      border-radius:999px;
+      background:var(--accent-soft);
+      color:var(--accent);
+      font-size:.78rem;
+      font-weight:800;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+
+    .news-layout{
+      display:grid;
+      grid-template-columns:.88fr 1.12fr;
+      gap:1rem;
+      align-items:start;
+    }
+
+    .news-intro,
+    .news-list{
+      border-radius:32px;
+      background:rgba(255,255,255,.58);
+      border:1px solid rgba(24,22,20,.08);
+      box-shadow:var(--shadow);
+    }
+
+    .news-intro{
+      padding:2rem;
+      position:sticky;
+      top:calc(var(--nav-h) + 1rem);
+    }
+
+    .news-list{
+      padding:1rem 1.2rem;
+    }
+
+    .article{
+      display:grid;
+      grid-template-columns:110px 1fr;
+      gap:1.2rem;
+      padding:1.35rem 0;
+      border-bottom:1px solid var(--line);
+    }
+
+    .article:last-child{border-bottom:none}
+
+    .article-date{
+      font-size:.78rem;
+      text-transform:uppercase;
+      letter-spacing:.12em;
+      color:var(--accent);
+      font-weight:800;
+      padding-top:.25rem;
+    }
+
+    .contact-layout{
+      display:grid;
+      grid-template-columns:.92fr 1.08fr;
+      gap:1rem;
+      align-items:stretch;
+    }
+
+    .contact-panel,
+    .contact-form-wrap{
+      border-radius:32px;
+      background:rgba(255,255,255,.58);
+      border:1px solid rgba(24,22,20,.08);
+      box-shadow:var(--shadow);
+      padding:clamp(1.4rem, 3vw, 2.2rem);
+    }
+
+    .contact-points{
+      display:grid;
+      gap:1rem;
+      margin-top:2rem;
+    }
+
+    .contact-point{
+      padding-top:1rem;
+      border-top:1px solid var(--line);
+    }
+
+    form{
+      display:grid;
+      gap:1rem;
+    }
+
+    .field-row{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:1rem;
+    }
+
+    label{
+      display:grid;
+      gap:.45rem;
+      font-size:.92rem;
+      font-weight:700;
+      color:var(--ink);
+    }
+
+    input, textarea{
+      width:100%;
+      border:none;
+      border-radius:18px;
+      background:#fffdf9;
+      color:var(--ink);
+      padding:1rem 1rem;
+      box-shadow:inset 0 0 0 1px rgba(24,22,20,.10);
+      outline:none;
+      transition:.25s ease;
+    }
+
+    input:focus, textarea:focus{
+      box-shadow:inset 0 0 0 1px rgba(154,90,51,.55), 0 0 0 4px rgba(154,90,51,.10);
+      transform:translateY(-1px);
+    }
+
+    textarea{
+      min-height:170px;
+      resize:vertical;
+    }
+
+    .form-note{
+      font-size:.9rem;
+      color:var(--muted);
+    }
+
+    .site-footer{
+      padding:1.4rem 0 2.5rem;
+      color:var(--muted);
+    }
+
+    .footer-inner{
+      display:flex;
+      justify-content:space-between;
+      gap:1rem;
+      padding-top:1.2rem;
+      border-top:1px solid var(--line);
+      flex-wrap:wrap;
+    }
+
+    @media (max-width: 980px){
+      .hero-grid,
+      .split-head,
+      .feature-layout,
+      .about-layout,
+      .portfolio-grid,
+      .news-layout,
+      .contact-layout{
+        grid-template-columns:1fr;
+      }
+
+      .news-intro{
+        position:relative;
+        top:auto;
+      }
+
+      .hero-aside{
+        min-height:460px;
+      }
+    }
+
+    @media (max-width: 760px){
+      :root{ --nav-h:74px; }
+
+      .nav-toggle{display:block}
+
+      .nav{
+        position:relative;
+      }
+
+      .nav-links{
+        position:absolute;
+        top:calc(100% + .75rem);
+        right:0;
+        width:min(320px, 100%);
+        padding:.75rem;
+        border-radius:22px;
+        background:rgba(249,245,239,.96);
+        border:1px solid rgba(24,22,20,.08);
+        box-shadow:var(--shadow);
+        flex-direction:column;
+        align-items:stretch;
+        opacity:0;
+        pointer-events:none;
+        transform:translateY(-8px);
+        transition:.25s ease;
+      }
+
+      .nav-links.open{
+        opacity:1;
+        pointer-events:auto;
+        transform:translateY(0);
+      }
+
+      .nav-links a{
+        width:100%;
+      }
+
+      .metrics,
+      .field-row{
+        grid-template-columns:1fr;
+      }
+
+      .feature-main .outline{
+        grid-template-columns:1fr;
+      }
+
+      .timeline-item,
+      .article{
+        grid-template-columns:1fr;
+      }
+
+      h1{max-width:11ch}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="#home" class="brand" data-link>
+        <span class="brand-mark">A</span>
+        <span></span>
+      </a>
+
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#home" class="active" data-link>Home</a>
+        <a href="#about" data-link>About</a>
+        <a href="#portfolio" data-link>Portfolio</a>
+        <a href="#news" data-link>News</a>
+        <a href="#contact" data-link>Contact Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="page active" aria-label="Home page">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy stagger">
+            <span class="eyebrow">Independent Studio</span>
+            <h1>Elegant digital work with a strong editorial voice.</h1>
+            <p class="lead">
+              A five-page portfolio website concept crafted for designers, photographers, consultants, or creative founders who want a refined online presence that feels personal, clear, and memorable.
+            </p>
+
+            <div class="button-row">
+              <a href="#portfolio" class="btn btn-primary" data-link>View Portfolio</a>
+              <a href="#contact" class="btn btn-secondary" data-link>Contact Me</a>
+            </div>
+
+            <div class="metrics">
+              <div class="metric">
+                <strong>24</strong>
+                <p>Selected projects across identity, digital, and art direction.</p>
+              </div>
+              <div class="metric">
+                <strong>8+</strong>
+                <p>Years shaping premium visual systems and web experiences.</p>
+              </div>
+              <div class="metric">
+                <strong>5</strong>
+                <p>Core pages built into one seamless HTML prototype.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-aside reveal">
+            <div class="composition">
+              <div class="panel large" aria-hidden="true">
+                <svg viewBox="0 0 600 800" fill="none" xmlns="http://www.w3.org/2000/svg" role="presentation">
+                  <rect width="600" height="800" fill="url(#g1)"/>
+                  <path d="M120 640C180 530 286 474 358 396C425 324 456 244 458 120" stroke="rgba(255,255,255,.85)" stroke-width="2.5"/>
+                  <path d="M76 706C160 624 214 615 296 548C393 468 456 363 526 160" stroke="rgba(255,255,255,.42)" stroke-width="1.5"/>
+                  <circle cx="350" cy="220" r="130" fill="rgba(255,255,255,.10)"/>
+                  <circle cx="240" cy="510" r="170" fill="rgba(0,0,0,.08)"/>
+                  <defs>
+                    <linearGradient id="g1" x1="70" y1="72" x2="530" y2="760" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#3E2418"/>
+                      <stop offset=".45" stop-color="#A56A41"/>
+                      <stop offset="1" stop-color="#E9D4B8"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+              <div class="panel note">
+                <div class="mini-label">Studio Note</div>
+                <p>Design that balances restraint, emotion, and usability.</p>
+                <div class="stat-line">
+                  <strong>Minimal</strong>
+                  <p>structure with a warm luxury palette.</p>
+                </div>
+              </div>
+              <div class="panel quote">
+                <p><strong>“A portfolio should read like a point of view, not a template.”</strong></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="section reveal">
+          <div class="split-head">
+            <div>
+              <span class="eyebrow">What this site includes</span>
+              <h2>Five distinct pages, one cohesive identity.</h2>
+            </div>
+            <p class="lead">
+              This concept is structured as a stylish multi-page portfolio website with dedicated areas for introduction, biography, selected work, updates, and direct inquiries.
+            </p>
+          </div>
+
+          <div class="feature-layout">
+            <article class="feature-main">
+              <div>
+                <span class="eyebrow">Website Overview</span>
+                <h3>Built for creatives and professionals who need clarity without sacrificing atmosphere.</h3>
+              </div>
+              <div class="outline">
+                <div>
+                  <h3>Home</h3>
+                  <p>A compelling first impression with strong typography, credibility, and direction.</p>
+                </div>
+                <div>
+                  <h3>About</h3>
+                  <p>Background, philosophy, timeline, and what makes your work distinctive.</p>
+                </div>
+                <div>
+                  <h3>Portfolio</h3>
+                  <p>Featured projects and selected case studies arranged in an editorial layout.</p>
+                </div>
+                <div>
+                  <h3>News & Contact</h3>
+                  <p>Updates, announcements, press notes, plus a polished inquiry experience.</p>
+                </div>
+              </div>
+            </article>
+
+            <div class="feature-stack">
+              <article class="slab dark">
+                <span class="eyebrow" style="color:#f3c79e">Approach</span>
+                <h3>Warm modernism</h3>
+                <p>Classic serif typography paired with clean grids and soft glass-like surfaces.</p>
+              </article>
+              <article class="slab">
+                <span class="eyebrow">Ready to adapt</span>
+                <h3>Easy to customize</h3>
+                <p>Replace the placeholder brand, copy, and project titles with your own content.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="page" aria-label="About page">
+      <div class="container">
+        <section class="section">
+          <div class="split-head reveal">
+            <div>
+              <span class="eyebrow">About</span>
+              <h2>A personal practice shaped by craft, precision, and curiosity.</h2>
+            </div>
+            <p class="lead">
+              Use this page to introduce who you are, what you do, and how your perspective has evolved. The tone is intimate and professional, designed to create trust without becoming generic.
+            </p>
+          </div>
+
+          <div class="about-layout">
+            <article class="bio-block reveal">
+              <span class="eyebrow">Biography</span>
+              <h3>From early experimentation to a focused visual language.</h3>
+              <p style="margin-top:1rem;">
+                I build thoughtful visual experiences for brands, institutions, and independent ventures. My work blends strategic clarity with an editorial eye—creating websites, identities, and content systems that feel intentional at every scale.
+              </p>
+              <p style="margin-top:1rem;">
+                Over time, my process has become less about decoration and more about tone, pacing, and structure. The result is work that feels composed, confident, and quietly distinctive.
+              </p>
+
+              <div class="timeline">
+                <div class="timeline-item">
+                  <span>2017</span>
+                  <div>
+                    <h3>Independent practice begins</h3>
+                    <p>Started taking on identity and digital projects for small cultural and commercial clients.</p>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <span>2020</span>
+                  <div>
+                    <h3>Expanded into art direction</h3>
+                    <p>Moved beyond web execution into image systems, campaign language, and storytelling frameworks.</p>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <span>2024</span>
+                  <div>
+                    <h3>Refined studio model</h3>
+                    <p>Focused on smaller, high-attention collaborations with stronger strategic alignment.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <aside class="values-block reveal">
+              <span class="eyebrow">Principles</span>
+              <h3>What guides the work.</h3>
+
+              <div class="values-list">
+                <div class="value-row">
+                  <div class="value-badge">01</div>
+                  <div>
+                    <h3>Clarity first</h3>
+                    <p>Strong hierarchy and thoughtful pacing make a site feel effortless to navigate.</p>
+                  </div>
+                </div>
+                <div class="value-row">
+                  <div class="value-badge">02</div>
+                  <div>
+                    <h3>Atmosphere matters</h3>
+                    <p>Color, whitespace, and typography should communicate feeling before explanation begins.</p>
+                  </div>
+                </div>
+                <div class="value-row">
+                  <div class="value-badge">03</div>
+                  <div>
+                    <h3>Details build trust</h3>
+                    <p>Micro-interactions, spacing, and consistency create the impression of quality.</p>
+                  </div>
+                </div>
+                <div class="value-row" style="border-bottom:none; padding-bottom:0;">
+                  <div class="value-badge">04</div>
+                  <div>
+                    <h3>Identity over trends</h3>
+                    <p>The goal is not to look fashionable for a month, but recognizable for years.</p>
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio" class="page" aria-label="Portfolio page">
+      <div class="container">
+        <section class="section">
+          <div class="split-head reveal">
+            <div>
+              <span class="eyebrow">Portfolio</span>
+              <h2>Selected work presented with editorial rhythm.</h2>
+            </div>
+            <p class="lead">
+                <!--This is where you can explain what the portfolio is about-->
+            </p>
+          </div>
+
+          <div class="portfolio-grid">
+            <article class="portfolio-feature reveal">
+              <div class="portfolio-art" aria-hidden="true">
+                <svg viewBox="0 0 800 900" xmlns="http://www.w3.org/2000/svg" role="presentation">
+                  <defs>
+                    <linearGradient id="pf1" x1="90" y1="70" x2="700" y2="760" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="rgba(255,255,255,.15)"/>
+                      <stop offset=".4" stop-color="rgba(255,255,255,.02)"/>
+                      <stop offset="1" stop-color="rgba(0,0,0,.12)"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="800" height="900" fill="url(#pf1)"/>
+                  <circle cx="560" cy="240" r="180" fill="rgba(255,255,255,.10)"/>
+                  <circle cx="300" cy="620" r="240" fill="rgba(0,0,0,.12)"/>
+                  <path d="M150 720C220 610 280 575 380 510C490 438 570 330 640 120" stroke="rgba(255,255,255,.72)" stroke-width="2.5" fill="none"/>
+                  <path d="M130 780C260 700 350 640 450 540C550 438 612 330 676 170" stroke="rgba(255,255,255,.32)" stroke-width="1.4" fill="none"/>
+                </svg>
+              </div>
+              <div class="portfolio-copy">
+                <div>
+                  <span class="eyebrow" style="color:#f3c79e">Featured Project</span>
+                  <h2 style="max-width:8ch;">*Project Title*</h2>
+                  <p class="lead" style="max-width:38ch; margin-top:1rem;">
+                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Repellat, nemo cupiditate expedita, minus earum optio molestias nobis nihil rerum voluptatem quod numquam voluptatibus culpa! Dolor vitae eligendi voluptatem culpa totam enim.
+                  </p>
+                </div>
+                <div>
+                  <span class="tag" style="background:rgba(255,255,255,.12); color:#fff;">Identity / Editorial / Web</span>
+                </div>
+              </div>
+            </article>
+
+            <div class="project-list">
+              <article class="project-item reveal">
+                <div class="topline">
+                  <span class="tag">Case Study 01</span>
+                  <span class="mini-label">*Year*</span>
+                </div>
+                <h3>*Case Study Title*</h3>
+                <p style="margin-top:.7rem;">Lorem ipsum dolor sit amet consectetur adipisicing elit. Magni optio necessitatibus quia assumenda dolores ad!</p>
+              </article>
+
+              <article class="project-item reveal">
+                <div class="topline">
+                  <span class="tag">Case Study 02</span>
+                  <span class="mini-label">*Year*</span>
+                </div>
+                <h3>*Case Study Title*</h3>
+                <p style="margin-top:.7rem;">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Consectetur cum dolores mollitia amet dolorum omnis earum, corporis modi aliquid, nostrum iste.</p>
+              </article>
+
+              <article class="project-item reveal">
+                <div class="topline">
+                  <span class="tag">Case Study 03</span>
+                  <span class="mini-label">*Year*</span>
+                </div>
+                <h3>*Case Study Title*</h3>
+                <p style="margin-top:.7rem;">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Ab repudiandae blanditiis voluptatum ea ipsum excepturi, possimus quas itaque?</p>
+              </article>
+
+              <article class="project-item reveal">
+                <div class="topline">
+                  <span class="tag">Case Study 04</span>
+                  <span class="mini-label">*Year*</span>
+                </div>
+                <h3>*Case Study Title*</h3>
+                <p style="margin-top:.7rem;">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Modi corrupti fugiat consectetur possimus veritatis vel facere, tempora amet at!</p>
+              </article>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- NEWS -->
+    <section id="news" class="page" aria-label="News page">
+      <div class="container">
+        <section class="section">
+          <div class="split-head reveal">
+            <div>
+              <span class="eyebrow">News</span>
+              <h2>Updates, notes, launches, and recent milestones.</h2>
+            </div>
+            <p class="lead">
+              A news page helps your website feel alive. Use it for studio announcements, project launches, speaking events, new services, or short editorial updates.
+            </p>
+          </div>
+
+          <div class="news-layout">
+            <aside class="news-intro reveal">
+              <span class="eyebrow">Editorial Feed</span>
+              <h3>Short entries with a publication-like cadence.</h3>
+              <p style="margin-top:1rem;">
+                This layout favors readability over clutter. Dates are separated clearly, and each entry can expand into a full article or external link later.
+              </p>
+              <div class="button-row">
+                <a href="#contact" class="btn btn-primary" data-link>Start a Project</a>
+              </div>
+            </aside>
+
+            <div class="news-list reveal">
+              <article class="article">
+                <div class="article-date">May 2026</div>
+                <div>
+                  <h3>New portfolio section published</h3>
+                  <p style="margin-top:.6rem;">A refreshed selection of recent work has been added with updated project summaries and more deliberate visual pacing.</p>
+                </div>
+              </article>
+
+              <article class="article">
+                <div class="article-date">March 2026</div>
+                <div>
+                  <h3>Studio availability opened for Q3 collaborations</h3>
+                  <p style="margin-top:.6rem;">Bookings are now open for branding, portfolio websites, and strategic design support for selected clients.</p>
+                </div>
+              </article>
+
+              <article class="article">
+                <div class="article-date">January 2026</div>
+                <div>
+                  <h3>Identity system completed for a hospitality concept</h3>
+                  <p style="margin-top:.6rem;">A full visual direction package was delivered, covering logo architecture, typography, palette, and web foundation.</p>
+                </div>
+              </article>
+
+              <article class="article">
+                <div class="article-date">October 2025</div>
+                <div>
+                  <h3>Speaking session on digital atmosphere and brand presence</h3>
+                  <p style="margin-top:.6rem;">Shared a framework for creating websites that feel emotionally aligned with the businesses they represent.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="page" aria-label="Contact page">
+      <div class="container">
+        <section class="section">
+          <div class="split-head reveal">
+            <div>
+              <span class="eyebrow">Contact Me</span>
+              <h2>Let’s talk about your next website, brand, or portfolio refresh.</h2>
+            </div>
+            <p class="lead">
+              This contact page is designed to feel warm and professional. It gives visitors enough confidence to reach out while keeping the experience frictionless.
+            </p>
+          </div>
+
+          <div class="contact-layout">
+            <aside class="contact-panel reveal">
+              <span class="eyebrow">Get in Touch</span>
+              <h3>Available for selected freelance and collaborative projects.</h3>
+              <p style="margin-top:1rem;">
+                Share a short overview of your goals, timeline, and any references you already have. I typically respond within two business days.
+              </p>
+
+              <div class="contact-points">
+                <div class="contact-point">
+                  <h3>Email</h3>
+                  <p>Insert Email Here</p>
+                </div>
+                <div class="contact-point">
+                  <h3>Location</h3>
+                  <p>Insert Location Here</p>
+                </div>
+                <div class="contact-point">
+                  <h3>Focus</h3>
+                  <p>Portfolio websites, visual identity, editorial digital experiences</p>
+                </div>
+              </div>
+            </aside>
+
+            <div class="contact-form-wrap reveal">
+              <form id="contactForm">
+                <div class="field-row">
+                  <label>
+                    Name
+                    <input type="text" name="name" placeholder="Your name" required />
+                  </label>
+                  <label>
+                    Email
+                    <input type="email" name="email" placeholder="you@example.com" required />
+                  </label>
+                </div>
+
+                <label>
+                  Subject
+                  <input type="text" name="subject" placeholder="Project inquiry" required />
+                </label>
+
+                <label>
+                  Message
+                  <textarea name="message" placeholder="Tell me a little about what you’re building..." required></textarea>
+                </label>
+
+                <div class="button-row" style="margin-top:.25rem;">
+                  <button class="btn btn-primary" type="submit">Send Message</button>
+                </div>
+                <p class="form-note" id="formMessage" aria-live="polite"></p>
+              </form>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Home · About · Portfolio · News · Contact Me</p>
+    </div>
+  </footer>
+
+  <script>
+    const navToggle = document.querySelector('.nav-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    const links = document.querySelectorAll('[data-link]');
+    const pages = document.querySelectorAll('.page');
+    const form = document.getElementById('contactForm');
+    const formMessage = document.getElementById('formMessage');
+
+    function showPage(hash, push = true){
+      const id = (hash || '#home').replace('#','');
+      const target = document.getElementById(id) || document.getElementById('home');
+
+      pages.forEach(page => page.classList.remove('active'));
+      target.classList.add('active');
+
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + target.id);
+      });
+
+      if(push){
+        history.replaceState(null, '', '#' + target.id);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      observeReveals();
+    }
+
+    links.forEach(link => {
+      link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href');
+        if(href && href.startsWith('#')){
+          e.preventDefault();
+          showPage(href);
+        }
+      });
+    });
+
+    navToggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', String(open));
+    });
+
+    function observeReveals(){
+      const revealEls = document.querySelectorAll('.page.active .reveal');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if(entry.isIntersecting){
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14 });
+
+      revealEls.forEach(el => observer.observe(el));
+    }
+
+    window.addEventListener('load', () => {
+      showPage(window.location.hash || '#home', false);
+    });
+
+    window.addEventListener('hashchange', () => {
+      showPage(window.location.hash || '#home', false);
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formMessage.textContent = 'Thanks — your message has been captured for this demo website.';
+      form.reset();
+    });
+  </script>
+</body>
+</html>
